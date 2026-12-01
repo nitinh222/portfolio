@@ -15,24 +15,43 @@ gallery_images:
   - trent_family.png
   - claire.jpg
   - grandkids.jpg
-  - farm.jpg
+  - image.jpg
 ---
 
 <!-- markdownlint-disable MD033 -->
 
 ## As a conversation Starter
 
-Here are some places I have lived.
+Here are some of my hobbies:
 
-<comment>
-Flags are made using Wikipedia images
-</comment>
+- 𓏠 Legos - Over 40 Sets collected
+- 🪐 Astrophysics - Big Astronomy Enthusiast
+- 💻 Cyber Security - Cyber Aegis Windows Main
+- 🤖 Robotics - Optix 3749 Member 
+- 🎮 Video Games - Roblox, Fortnite, Valorant, and Minecraft
+- 🎥 YouTube - 235 Subscribers, creates videos on Roblox games
+- 🎵 Music - Top Authors are The Weekend, Avicii, and Jordan Adetunji
+
+
+
+### Journey Through Life
+
+Here is what I did over my life:
+
+- 🏥 Born in 2011 at Palomar Hospital 
+- 🛝 Went to Del Norte and Westview Preschool
+- 🏫 Graduated Stone Ranch Elementary in 2022, joined Math Olympiad and made an Astronomy Research Paper
+- 🎒 Graduated Oak Valley Middle School in 2026, joined Cyber Aegis and created two clubs - Astronomy and Investing
+- 📚 Joined Del Norte High School in 2026, joined Optix 3749 and the Chemistry Club
 
 <!-- The OCS grid grammar styles the container; JavaScript uses its id to add locations. -->
 <div class="ocs__grid ocs__grid--card" id="grid_container">
     <!-- content will be added here by JavaScript -->
 </div>
 
+<comment>
+Flag Source: Wikipedia
+<comment>
 <script>
     // 1. Make a connection to the HTML container defined in the HTML div
     var container = document.getElementById("grid_container"); // This container connects to the HTML div
@@ -74,27 +93,13 @@ Flags are made using Wikipedia images
     }
 </script>
 
-### Journey through Life
-
-Here is what I did at those places
-
-- 🏫 Went to elementary school at Del Sur Elementary from kindergarden to 5th grade
-- 🏫 Finished middle school at Oak Valley 
-- 🎓 In Del Norte High School.
-- ⛪ England, London Missionary for Church of Jesus Christ of Latter-day Saints '79 to '81
-- 💼 Culver City, Glendale CA founder at Ashton-Tate, original PC's dBase 2 and 3 '82 to '87
-- 🎓 Eugene Oregon Undergraduate CompSci Degree at University of Oregon (Go Ducks!) '89 to '91
-- 💼 Eugene Oregon, founder and owner @ Microniche `88, Point Control CAD CAM developer '91 to '96
-- 🏢 San Diego CA Qualcomm, Satellite Comm and 1st Mobile OS (BREW) '96 to '19
-- 👨‍🏫 San Diego CA Teacher of Computer Science @ Del Norte High School San Diego '19 to present
-
 ### Culture, Family, and Fun
 
-Everything for me, as for many others, revolves around family and faith.
+Everything for me, as for many others, revolves around family, friends, and religion.
 
-- My mother told me that I was Danish, English. and Irish, here is my researched [family tree]({{site.baseurl}}/images/about/familytree.png)
-- My family is pretty big as I have been married twice, my 1st wife passed away.  We have had 5 kids, 4 adopted by me, 1 biological.  Plus, there are three grandkids.  My name to my grandkids is Abuilito.
-- The gallery of pics has some of my family, fun, culture and faith memories.
+- Both my parents are from India, my mom from Kerela and my Dad from Karnataka. Me and my two sibilings are born here in San Diego.
+-  I'm Hindu, and so are a lot of my friends, so we occasionally go to festivals and hold prayers together
+- The gallery of pics has some of my family, friends, and other memorable moments.
 
 <comment>
 Gallery of Pics
