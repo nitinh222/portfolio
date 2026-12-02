@@ -59,7 +59,7 @@ Flag Source: Wikipedia
     // 2. Define a JavaScript object for our http source and our data rows for the Living in the World grid
     var http_source = "https://upload.wikimedia.org/wikipedia/commons/";
     var living_in_the_world = [
-        {"flag": "0/01/Flag_of_California.svg", "greeting": "Hey", "description": "California - forever"},
+        {"flag": "0/01/Flag_of_California.svg", "greeting": "Born and raised here", "description": "California - My home and favorite state"},
     ];
 
     // 3a. The OCS card grid adjusts its columns to the available space.
@@ -95,10 +95,11 @@ Flag Source: Wikipedia
 
 ### Culture, Family, and Fun
 
-Everything for me, as for many others, revolves around family, friends, and religion.
+Everything for me, as for many others, revolves around family, friends, and making the most of my life.
 
-- Both my parents are from India, my mom from Kerela and my Dad from Karnataka. Me and my two sibilings are born here in San Diego.
--  I'm Hindu, and so are a lot of my friends, so we occasionally go to festivals and hold prayers together
+- Both my parents are originally from India and both moved sometime around the 2000s, I grew up here in San Diego, California. I have one sibling who is a younger sister.
+-  I enjoy spending time with my family and traveling to lots of places.
+- I like exploring accessible things on the internet and have tried lots of things from 3d modeling to drawing animation digitally.
 - The gallery of pics has some of my family, friends, and other memorable moments.
 
 <comment>
