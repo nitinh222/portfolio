@@ -4,18 +4,12 @@ title: About
 permalink: /about/
 comments: true
 gallery_images:
-  - missionary.jpg
-  - john_tamara.jpg
-  - tamara_fam.jpg
-  - surf.jpg
-  - john_lora.jpg
-  - lora_fam.jpg
-  - lora_fam2.jpg
-  - pj_party.jpg
-  - trent_family.png
-  - claire.jpg
-  - grandkids.jpg
-  - image.jpg
+  - family+cousins.jpeg
+  - siblings.PNG
+  - friends.jpeg
+  - blackbelt.jpeg
+  - science.jpeg
+  - graduation.jpeg
 ---
 
 <!-- markdownlint-disable MD033 -->
@@ -26,7 +20,6 @@ Here are some of my hobbies:
 
 - 𓏠 Legos - I like building things and experimenting with how they work
 - 📈 Investing - Teen accounts, financial research and DECA
-- 💻 Cyber Security - Cyber Aegis Windows Main
 - 🤖 Robotics - Optix 3749 Member, I also participated in Robotics throughout middle school
 - 🎮 Video Games - Roblox, Fortnite, Valorant, and Minecraft, I usually play with friends
 - 🏈 Football - I play football with my friends and fantasy football
@@ -38,12 +31,11 @@ Here are some of my hobbies:
 
 Here is what I did over my life:
 
-- 🏥 Born in 2012 in Northern California at Santa Clara
-- 🛝 Attending Del Norte High School as a freshmen
-- 🏫 Graduated Del Sur Elementary in 2022 where I joined math olympiad.
+- 🏥 Born in 2012 in Santa Clara, Northern California
+- 🏫 Graduated Del Sur Elementary in 2022, where I joined Math Olympiad.
 - 🎒 Graduated Oak Valley Middle School in 2026, joined the coding club and participated in several clubs throughout, including - Astronomy, Investing, and Film.
-- 📚 Joined Del Norte High School in 2026, joined the school robotics club: Optix 3749
-
+- 📚 Attending Del Norte High School since 2026, joined the school robotics club: Optix 3749
+- 🎓 Expected to graduate high school in 2030
 <!-- The OCS grid grammar styles the container; JavaScript uses its id to add locations. -->
 <div class="ocs__grid ocs__grid--card" id="grid_container">
     <!-- content will be added here by JavaScript -->
@@ -99,7 +91,7 @@ Everything for me, as for many others, revolves around family, friends, and maki
 
 - Both my parents are originally from India and both moved sometime around the 2000s, I grew up here in San Diego, California. I have one sibling who is a younger sister.
 -  I enjoy spending time with my family and traveling to lots of places.
-- I like exploring accessible things on the internet and have tried lots of things from 3d modeling to drawing animation digitally.
+- I like exploring accessible things on the internet and have tried lots of things from D modeling to drawing animation digitally.
 - The gallery of pics has some of my family, friends, and other memorable moments.
 
 <comment>
