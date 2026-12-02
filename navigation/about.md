@@ -5,7 +5,7 @@ permalink: /about/
 comments: true
 gallery_images:
   - family+cousins.jpeg
-  - siblings.PNG
+  - sibling.jpeg
   - friends.jpeg
   - blackbelt.jpeg
   - science.jpeg
