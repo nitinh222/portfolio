@@ -24,13 +24,13 @@ gallery_images:
 
 Here are some of my hobbies:
 
-- 𓏠 Legos - Over 40 Sets collected
-- 🪐 Astrophysics - Big Astronomy Enthusiast
+- 𓏠 Legos - I like building things and experimenting with how they work
+- 📈 Investing - Teen accounts, financial research and DECA
 - 💻 Cyber Security - Cyber Aegis Windows Main
-- 🤖 Robotics - Optix 3749 Member 
-- 🎮 Video Games - Roblox, Fortnite, Valorant, and Minecraft
-- 🎥 YouTube - 235 Subscribers, creates videos on Roblox games
-- 🎵 Music - Top Authors are The Weekend, Avicii, and Jordan Adetunji
+- 🤖 Robotics - Optix 3749 Member, I also participated in Robotics throughout middle school
+- 🎮 Video Games - Roblox, Fortnite, Valorant, and Minecraft, I usually play with friends
+- 🏈 Football - I play football with my friends and fantasy football
+- 🎵 Music - My favorite music artist is Travis Scott
 
 
 
@@ -38,11 +38,11 @@ Here are some of my hobbies:
 
 Here is what I did over my life:
 
-- 🏥 Born in 2011 at Palomar Hospital 
-- 🛝 Went to Del Norte and Westview Preschool
-- 🏫 Graduated Stone Ranch Elementary in 2022, joined Math Olympiad and made an Astronomy Research Paper
-- 🎒 Graduated Oak Valley Middle School in 2026, joined Cyber Aegis and created two clubs - Astronomy and Investing
-- 📚 Joined Del Norte High School in 2026, joined Optix 3749 and the Chemistry Club
+- 🏥 Born in 2012 in Northern California at Santa Clara
+- 🛝 Attending Del Norte High School as a freshmen
+- 🏫 Graduated Del Sur Elementary in 2022 where I joined math olympiad.
+- 🎒 Graduated Oak Valley Middle School in 2026, joined the coding club and participated in several clubs throughout, including - Astronomy, Investing, and Film.
+- 📚 Joined Del Norte High School in 2026, joined the school robotics club: Optix 3749
 
 <!-- The OCS grid grammar styles the container; JavaScript uses its id to add locations. -->
 <div class="ocs__grid ocs__grid--card" id="grid_container">
