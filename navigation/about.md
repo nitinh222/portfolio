@@ -7,8 +7,6 @@ gallery_images:
   - family+cousins.jpeg
   - sibling.jpeg
   - friends.jpeg
-  - blackbelt.jpeg
-  - science.jpeg
   - graduation.jpeg
 ---
 
