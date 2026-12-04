@@ -48,7 +48,10 @@ Here is what I did over my life:
     var living_in_the_world = [
         {"flag": "0/01/Flag_of_California.svg", "greeting": "Born and raised here", "description": "California - My home and favorite state"},
     ];
-
+ var http_source = "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Flag_of_the_United_States_%281912-1959%29.svg/250px-Flag_of_the_United_States_%281912-1959%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail";
+    var living_in_the_world = [
+        {"flag": "USA.svg.webp", "greeting": "The country I was born in", "description": "My favorite country"},
+    ];
     // 3a. The OCS card grid adjusts its columns to the available space.
 
     // 3b. Build grid items inside of our container for each row of data
