@@ -25,7 +25,7 @@ Here are some of my hobbies:
 
 
 
-### Journey Through Life
+### Journey in Life
 
 Here is what I did over my life:
 
@@ -85,7 +85,7 @@ Culture, Family, and Fun
 Everything for me, as for many others, revolves around family, friends, and making the most of my life.
 
 - I grew up here in San Diego, California. I have one sibling who is a younger sister.
--  I enjoy spending time with my family and traveling to lots of places.
+-  I enjoy spending time with my family and have traveled out of the country to places including Iceland, France, Switzerland, England, and Mexico.
 - I like exploring accessible things on the internet and have tried lots of things from 3D modeling to drawing animation digitally.
 - The gallery of pics has some of my family, friends, and other memorable moments.
 
