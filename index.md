@@ -1,11 +1,12 @@
 ---
-layout: post 
-title: Portfolio Home 
+layout: post
+title: Portfolio Home
 hide: true
 show_reading_time: false
 ---
-
-Hi! My name is [Your Full Name]
+<script>
+  window.location.replace("{{ site.baseurl }}/gamify");
+</script>
 
 ### Development Environment
 
