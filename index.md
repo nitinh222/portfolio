@@ -4,14 +4,11 @@ title: Portfolio Home
 hide: true
 show_reading_time: false
 ---
-<script>
-  window.location.replace("{{ site.baseurl }}/gamify");
-</script>
 
 ### Development Environment
 
 
-<!-- markdownlint-disable MD033 MD046 -->
+<!-- markdownlint-disable MD033 MD046 --> 
 
 Hi! My name is Nitin 
 
