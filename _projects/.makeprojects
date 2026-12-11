@@ -13,6 +13,7 @@
 games/castle-game
 games/gamify
 games/red-riding
+games/mygame:dev
 
 # Systems
 systems/blogs:dev
