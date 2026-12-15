@@ -1,8 +1,8 @@
-import GameControl from '/assets/js/GameEnginev1.1/essentials/GameControl.js';
-import GameEnvBackground from '/assets/js/GameEnginev1.1/essentials/GameEnvBackground.js';
-import Barrier from '/assets/js/GameEnginev1.1/essentials/Barrier.js';
-import PlayerPlatformer from '/assets/js/GameEnginev1.1/essentials/PlayerPlatformer.js';
-import PlatformChallenge from '/assets/js/GameEnginev1.1/essentials/PlatformChallenge.js';
+import GameControl from '@assets/js/GameEnginev1.1/essentials/GameControl.js';
+import GameEnvBackground from '@assets/js/GameEnginev1.1/essentials/GameEnvBackground.js';
+import Barrier from '@assets/js/GameEnginev1.1/essentials/Barrier.js';
+import PlayerPlatformer from '@assets/js/GameEnginev1.1/essentials/PlayerPlatformer.js';
+import PlatformChallenge from '@assets/js/GameEnginev1.1/essentials/PlatformChallenge.js';
 
 class GameLevelPlatform {
   static displayName = "Winter Platformer";
@@ -25,7 +25,7 @@ class GameLevelPlatform {
         data: {
           id: "player",
           name: "miku",
-          src: path + "/images/projects/gamebuilder/sprites:miku.png",
+          src: path + "/images/projects/gamebuilder/sprites/miku.png",
           SCALE_FACTOR: 8,
           STEP_FACTOR: 1200,
           ANIMATION_RATE: 20,
@@ -45,15 +45,15 @@ class GameLevelPlatform {
         class: PlatformChallenge,
         data: {
           coins: [
-            { src: path + "/images/platformer/obstacles:candy-cane.png", x: 0.15, y: 0.72, pixels: { width: 225, height: 225 }, size: 0.06 },
-            { src: path + "/images/platformer/obstacles:candy-cane.png", x: 0.35, y: 0.6, pixels: { width: 225, height: 225 }, size: 0.06 },
-            { src: path + "/images/platformer/obstacles:candy-cane.png", x: 0.55, y: 0.48, pixels: { width: 225, height: 225 }, size: 0.06 },
-            { src: path + "/images/platformer/obstacles:candy-cane.png", x: 0.75, y: 0.36, pixels: { width: 225, height: 225 }, size: 0.06 },
-            { src: path + "/images/platformer/obstacles:candy-cane.png", x: 0.55, y: 0.22, pixels: { width: 225, height: 225 }, size: 0.06 }
+            { src: path + "/images/platformer/obstacles/candy-cane.png", x: 0.15, y: 0.72, pixels: { width: 225, height: 225 }, size: 0.06 },
+            { src: path + "/images/platformer/obstacles/candy-cane.png", x: 0.35, y: 0.6, pixels: { width: 225, height: 225 }, size: 0.06 },
+            { src: path + "/images/platformer/obstacles/candy-cane.png", x: 0.55, y: 0.48, pixels: { width: 225, height: 225 }, size: 0.06 },
+            { src: path + "/images/platformer/obstacles/candy-cane.png", x: 0.75, y: 0.36, pixels: { width: 225, height: 225 }, size: 0.06 },
+            { src: path + "/images/platformer/obstacles/candy-cane.png", x: 0.55, y: 0.22, pixels: { width: 225, height: 225 }, size: 0.06 }
           ],
           enemies: [
-            { src: path + "/images/platformer/sprites:grinch.png", x: 0.35, y: 0.62, pixels: { width: 444, height: 640 }, name: "Grinch", size: 0.12, patrol: 0.08 },
-            { src: path + "/images/platformer/sprites:grinch.png", x: 0.65, y: 0.42, pixels: { width: 444, height: 640 }, name: "Grinch", size: 0.12, patrol: 0.1 }
+            { src: path + "/images/platformer/sprites/grinch.png", x: 0.35, y: 0.62, pixels: { width: 444, height: 640 }, name: "Grinch", size: 0.12, patrol: 0.08 },
+            { src: path + "/images/platformer/sprites/grinch.png", x: 0.65, y: 0.42, pixels: { width: 444, height: 640 }, name: "Grinch", size: 0.12, patrol: 0.1 }
           ]
         }
       }
@@ -61,5 +61,5 @@ class GameLevelPlatform {
   }
 }
 
-export const gameLevelClasses = [GameLevelPlatform];
+export default GameLevelPlatform;
 export { GameControl };

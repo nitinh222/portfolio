@@ -1,6 +1,6 @@
-import GameControl from '/assets/js/GameEnginev1.1/essentials/GameControl.js';
-import GameEnvBackground from '/assets/js/GameEnginev1.1/essentials/GameEnvBackground.js';
-import ClickerGame from '/assets/js/GameEnginev1.1/essentials/ClickerGame.js';
+import GameControl from '@assets/js/GameEnginev1.1/essentials/GameControl.js';
+import GameEnvBackground from '@assets/js/GameEnginev1.1/essentials/GameEnvBackground.js';
+import ClickerGame from '@assets/js/GameEnginev1.1/essentials/ClickerGame.js';
 
 class GameLevelClicker {
   static displayName = "Gifting Clicker";
@@ -15,7 +15,7 @@ class GameLevelClicker {
       {
         class: ClickerGame,
         data: {
-          target: { name: "Present", src: path + "/hacks/cookie-clicker/assets:present.png" },
+          target: { name: "Present", src: path + "/hacks/cookie-clicker/assets/present.png" },
           targetCount: 5,
           targetSpeed: 4,
           goalScore: 150,
@@ -23,14 +23,14 @@ class GameLevelClicker {
           powerUps: [
             {
               name: "Elf Helper",
-              src: path + "/hacks/cookie-clicker/assets:elf-helper.png",
+              src: path + "/hacks/cookie-clicker/assets/elf-helper.png",
               cost: 10,
               effect: "per-click",
               amount: 2
             },
             {
               name: "Santa's Boost",
-              src: path + "/hacks/cookie-clicker/assets:santa-boost.png",
+              src: path + "/hacks/cookie-clicker/assets/santa-boost.png",
               cost: 40,
               effect: "per-click",
               amount: 6
@@ -42,5 +42,5 @@ class GameLevelClicker {
   }
 }
 
-export const gameLevelClasses = [GameLevelClicker];
+export default GameLevelClicker;
 export { GameControl };

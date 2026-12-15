@@ -1,7 +1,7 @@
-import GameControl from '/assets/js/GameEnginev1.1/essentials/GameControl.js';
-import GameEnvBackground from '/assets/js/GameEnginev1.1/essentials/GameEnvBackground.js';
-import Player from '/assets/js/GameEnginev1.1/essentials/Player.js';
-import Npc from '/assets/js/GameEnginev1.1/essentials/Npc.js';
+import GameControl from '@assets/js/GameEnginev1.1/essentials/GameControl.js';
+import GameEnvBackground from '@assets/js/GameEnginev1.1/essentials/GameEnvBackground.js';
+import Player from '@assets/js/GameEnginev1.1/essentials/Player.js';
+import Npc from '@assets/js/GameEnginev1.1/essentials/Npc.js';
 
 class GameLevelBuilder {
   static displayName = "Find All the Presents";
@@ -11,12 +11,12 @@ class GameLevelBuilder {
 
     const backgroundData = {
       name: "North Pole Village",
-      src: path + "/images/projects/gamebuilder/bg:north-pole-village.png"
+      src: path + "/images/projects/gamebuilder/bg/north-pole-village.png"
     };
 
     const playerData = {
       id: "player",
-      src: path + "/images/projects/gamebuilder/sprites:miku.png",
+      src: path + "/images/projects/gamebuilder/sprites/miku.png",
       SCALE_FACTOR: 5,
       STEP_FACTOR: 1000,
       ANIMATION_FPS: 8,
@@ -32,7 +32,7 @@ class GameLevelBuilder {
     const santaNpc = {
       id: "santa-npc",
       greeting: "Ho ho ho! Find all 5 presents hidden around the village!",
-      src: path + "/images/projects/gamebuilder/sprites:grinch.png",
+      src: path + "/images/projects/gamebuilder/sprites/grinch.png",
       SCALE_FACTOR: 5,
       ANIMATION_FPS: 8,
       INIT_POSITION: { x: 0.1, y: 0.2 },
@@ -52,7 +52,7 @@ class GameLevelBuilder {
     const presentNpcs = presentPositions.map((pos, i) => ({
       id: `present-npc-${i + 1}`,
       greeting: "You found a present! 🎁",
-      src: path + "/hacks/cookie-clicker/assets:present.png",
+      src: path + "/hacks/cookie-clicker/assets/present.png",
       SCALE_FACTOR: 4,
       ANIMATION_FPS: 8,
       INIT_POSITION: pos,
@@ -70,5 +70,5 @@ class GameLevelBuilder {
   }
 }
 
-export const gameLevelClasses = [GameLevelBuilder];
+export default GameLevelBuilder;
 export { GameControl };

@@ -1,8 +1,8 @@
-import GameControl from '/assets/js/GameEnginev1.1/essentials/GameControl.js';
-import GameEnvBackground from '/assets/js/GameEnginev1.1/essentials/GameEnvBackground.js';
-import PlayerDriver from '/assets/js/GameEnginev1.1/essentials/PlayerDriver.js';
-import LapRace from '/assets/js/GameEnginev1.1/essentials/LapRace.js';
-import Character from '/assets/js/GameEnginev1.1/essentials/Character.js';
+import GameControl from '@assets/js/GameEnginev1.1/essentials/GameControl.js';
+import GameEnvBackground from '@assets/js/GameEnginev1.1/essentials/GameEnvBackground.js';
+import PlayerDriver from '@assets/js/GameEnginev1.1/essentials/PlayerDriver.js';
+import LapRace from '@assets/js/GameEnginev1.1/essentials/LapRace.js';
+import Character from '@assets/js/GameEnginev1.1/essentials/Character.js';
 
 class GameLevelRacing {
   static displayName = "Beat Santa's Time";
@@ -33,9 +33,9 @@ class GameLevelRacing {
           driverPhysics: { maxSpeed: 6, acceleration: 0.1 }
         }
       },
-      { class: Character, data: { id: "obstacle-1", src: path + "/hacks/cookie-clicker/assets:present.png", SCALE_FACTOR: 10, INIT_POSITION: { x: 0.3, y: 0.45 }, pixels: { width: 676, height: 369 }, orientation: { rows: 1, columns: 1 }, hitbox: { widthPercentage: 0.5, heightPercentage: 0.5 } } },
-      { class: Character, data: { id: "obstacle-2", src: path + "/images/platformer/sprites:grinch.png", SCALE_FACTOR: 10, INIT_POSITION: { x: 0.6, y: 0.55 }, pixels: { width: 676, height: 369 }, orientation: { rows: 1, columns: 1 }, hitbox: { widthPercentage: 0.5, heightPercentage: 0.5 } } },
-      { class: Character, data: { id: "obstacle-3", src: path + "/images/platformer/obstacles:candy-cane.png", SCALE_FACTOR: 10, INIT_POSITION: { x: 0.45, y: 0.65 }, pixels: { width: 676, height: 369 }, orientation: { rows: 1, columns: 1 }, hitbox: { widthPercentage: 0.5, heightPercentage: 0.5 } } },
+      { class: Character, data: { id: "obstacle-1", src: path + "/hacks/cookie-clicker/assets/present.png", SCALE_FACTOR: 10, INIT_POSITION: { x: 0.3, y: 0.45 }, pixels: { width: 676, height: 369 }, orientation: { rows: 1, columns: 1 }, hitbox: { widthPercentage: 0.5, heightPercentage: 0.5 } } },
+      { class: Character, data: { id: "obstacle-2", src: path + "/images/platformer/sprites/grinch.png", SCALE_FACTOR: 10, INIT_POSITION: { x: 0.6, y: 0.55 }, pixels: { width: 676, height: 369 }, orientation: { rows: 1, columns: 1 }, hitbox: { widthPercentage: 0.5, heightPercentage: 0.5 } } },
+      { class: Character, data: { id: "obstacle-3", src: path + "/images/platformer/obstacles/candy-cane.png", SCALE_FACTOR: 10, INIT_POSITION: { x: 0.45, y: 0.65 }, pixels: { width: 676, height: 369 }, orientation: { rows: 1, columns: 1 }, hitbox: { widthPercentage: 0.5, heightPercentage: 0.5 } } },
       {
         class: LapRace,
         data: {
@@ -48,5 +48,5 @@ class GameLevelRacing {
   }
 }
 
-export const gameLevelClasses = [GameLevelRacing];
+export default GameLevelRacing;
 export { GameControl };
