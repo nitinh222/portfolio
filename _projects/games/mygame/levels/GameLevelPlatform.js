@@ -1,161 +1,199 @@
 class GameLevelPlatform {
+  static displayName = "Winter Platformer";
+
   constructor(gameEnv) {
     this.gameEnv = gameEnv;
     this.classes = [];
+    this.keys = {};
   }
 
   initialize() {
     this.width = this.gameEnv.innerWidth;
     this.height = this.gameEnv.innerHeight;
     this.canvas = this.gameEnv.canvas;
-    this.ctx = this.canvas.getContext('2d');
-
-    this.player = { x: 30, y: this.height - 80, w: 30, h: 30, vy: 0, onGround: false };
-    this.gravity = 0.6;
-    this.jumpPower = -11;
-    this.speed = 4;
-
+    this.ctx = this.canvas.getContext("2d");
+    const sx = this.width / 800;
+    const sy = this.height / 500;
+    this.scaleX = sx;
+    this.scaleY = sy;
+    this.player = { x: 25 * sx, y: 0, w: 30 * sx, h: 30 * sy, vy: 0, onGround: false };
+    this.gravity = 0.6 * sy;
+    this.jumpPower = -12.5 * sy;
+    this.speed = 4 * sx;
     this.platforms = [
-      { x: 0, y: this.height - 30, w: this.width, h: 30 },
-      { x: 120, y: this.height - 150, w: 120, h: 20 },
-      { x: 320, y: this.height - 250, w: 120, h: 20 },
-      { x: 520, y: this.height - 330, w: 120, h: 20 },
-      { x: 720, y: this.height - 410, w: 120, h: 20 },
-      { x: 520, y: this.height - 490, w: 120, h: 20 }
+      { x: 0, y: this.height - 25 * sy, w: this.width, h: 25 * sy },
+      { x: 110 * sx, y: this.height * 0.72, w: 120 * sx, h: 16 * sy },
+      { x: 300 * sx, y: this.height * 0.58, w: 120 * sx, h: 16 * sy },
+      { x: 500 * sx, y: this.height * 0.43, w: 120 * sx, h: 16 * sy },
+      { x: 660 * sx, y: this.height * 0.29, w: 120 * sx, h: 16 * sy },
+      { x: 490 * sx, y: this.height * 0.16, w: 120 * sx, h: 16 * sy }
     ];
-
-    this.candyCanes = this.platforms.slice(1).map(p => ({ x: p.x + p.w / 2, y: p.y - 20, collected: false }));
+    this.candyCanes = this.platforms.slice(1).map((platform) => ({
+      x: platform.x + platform.w / 2,
+      y: platform.y - 20 * sy,
+      collected: false
+    }));
     this.grinches = [
-      { x: 350, y: this.height - 280, w: 30, h: 30, range: [320, 440], dir: 1 },
-      { x: 650, y: this.height - 440, w: 30, h: 30, range: [620, 740], dir: 1 }
+      { x: 325 * sx, y: this.platforms[2].y - 30 * sy, w: 30 * sx, h: 30 * sy, min: 300 * sx, max: 410 * sx, dir: 1 },
+      { x: 520 * sx, y: this.platforms[4].y - 30 * sy, w: 30 * sx, h: 30 * sy, min: 500 * sx, max: 620 * sx, dir: 1 }
     ];
-
     this.score = 0;
     this.gameOver = false;
     this.won = false;
-
-    this.keys = {};
-    this.addEventListeners();
-    this.isRunning = true;
-    this.gameLoop();
+    this.backgroundImage = this.loadImage("backgrounds:winter.png");
+    this.candyImage = this.loadImage("obstacles:candy-cane.png");
+    this.grinchImage = this.loadImage("sprites:santa-npc.png");
+    this.playerImage = this.loadImage("robot.png");
+    this.handleKeyDown = (event) => {
+      if (this.gameEnv.gameControl?.isPaused) return;
+      if (this.gameOver && event.key === "Enter") {
+        this.resetGame();
+        return;
+      }
+      if (event.code === "Space" && this.player.onGround && !this.gameOver) {
+        this.player.vy = this.jumpPower;
+        this.player.onGround = false;
+        event.preventDefault();
+      }
+      if (event.code === "Space" || event.key.startsWith("Arrow")) event.preventDefault();
+      this.keys[event.code] = true;
+      this.keys[event.keyCode] = true;
+    };
+    this.handleKeyUp = (event) => {
+      this.keys[event.code] = false;
+      this.keys[event.keyCode] = false;
+    };
+    window.addEventListener("keydown", this.handleKeyDown);
+    window.addEventListener("keyup", this.handleKeyUp);
+    this.resetPlayer();
   }
 
-  addEventListeners() {
-    this.handleKeyDown = (e) => { this.keys[e.keyCode] = true; };
-    this.handleKeyUp = (e) => { this.keys[e.keyCode] = false; };
-    window.addEventListener('keydown', this.handleKeyDown);
-    window.addEventListener('keyup', this.handleKeyUp);
+  loadImage(name) {
+    const image = new Image();
+    image.src = `${this.gameEnv.path}/images/projects/mygame/${name}`;
+    return image;
   }
 
-  gameLoop() {
-    if (!this.isRunning) return;
-    this.update();
-    this.draw();
-    requestAnimationFrame(() => this.gameLoop());
+  resetPlayer() {
+    const floor = this.platforms[0];
+    this.player.x = 25 * this.scaleX;
+    this.player.y = floor.y - this.player.h;
+    this.player.vy = 0;
+    this.player.onGround = true;
+  }
+
+  resetGame() {
+    this.candyCanes.forEach((candy) => {
+      candy.collected = false;
+    });
+    this.score = 0;
+    this.gameOver = false;
+    this.won = false;
+    this.grinches.forEach((grinch) => {
+      grinch.dir = 1;
+    });
+    this.resetPlayer();
   }
 
   update() {
-    if (this.gameOver) return;
+    if (!this.gameEnv.gameControl?.isPaused && !this.gameOver) {
+      const previousBottom = this.player.y + this.player.h;
+      if (this.keys[65] || this.keys.ArrowLeft) this.player.x -= this.speed;
+      if (this.keys[68] || this.keys.ArrowRight) this.player.x += this.speed;
+      if ((this.keys[87] || this.keys.ArrowUp) && this.player.onGround) {
+        this.player.vy = this.jumpPower;
+        this.player.onGround = false;
+      }
 
-    if (this.keys[65]) this.player.x -= this.speed; // A
-    if (this.keys[68]) this.player.x += this.speed; // D
-    if (this.keys[87] && this.player.onGround) {     // W = jump
-      this.player.vy = this.jumpPower;
+      this.player.x = Math.max(0, Math.min(this.width - this.player.w, this.player.x));
+      this.player.vy += this.gravity;
+      this.player.y += this.player.vy;
       this.player.onGround = false;
-    }
 
-    this.player.vy += this.gravity;
-    this.player.y += this.player.vy;
-    this.player.onGround = false;
+      this.platforms.forEach((platform) => {
+        const overlaps = this.player.x + this.player.w > platform.x && this.player.x < platform.x + platform.w;
+        const landing = previousBottom <= platform.y + 8 * this.scaleY && this.player.y + this.player.h >= platform.y;
+        if (overlaps && landing && this.player.vy >= 0) {
+          this.player.y = platform.y - this.player.h;
+          this.player.vy = 0;
+          this.player.onGround = true;
+        }
+      });
 
-    this.platforms.forEach(p => {
-      if (this.player.x + this.player.w > p.x && this.player.x < p.x + p.w &&
-          this.player.y + this.player.h > p.y && this.player.y + this.player.h < p.y + p.h + 15 &&
-          this.player.vy >= 0) {
-        this.player.y = p.y - this.player.h;
-        this.player.vy = 0;
-        this.player.onGround = true;
-      }
-    });
+      if (this.player.y > this.height) this.resetPlayer();
 
-    if (this.player.y > this.height) {
-      this.player.x = 30;
-      this.player.y = this.height - 80;
-      this.player.vy = 0;
-    }
+      this.candyCanes.forEach((candy) => {
+        if (!candy.collected && Math.hypot(this.player.x + this.player.w / 2 - candy.x, this.player.y + this.player.h / 2 - candy.y) < 28 * this.scaleX) {
+          candy.collected = true;
+          this.score++;
+        }
+      });
 
-    this.candyCanes.forEach(c => {
-      if (!c.collected && Math.hypot(this.player.x - c.x, this.player.y - c.y) < 30) {
-        c.collected = true;
-        this.score += 10;
-      }
-    });
+      this.grinches.forEach((grinch) => {
+        grinch.x += grinch.dir * 1.5 * this.scaleX;
+        if (grinch.x < grinch.min || grinch.x > grinch.max) grinch.dir *= -1;
+        const collision = this.player.x < grinch.x + grinch.w && this.player.x + this.player.w > grinch.x &&
+          this.player.y < grinch.y + grinch.h && this.player.y + this.player.h > grinch.y;
+        if (collision) this.gameOver = true;
+      });
 
-    this.grinches.forEach(g => {
-      g.x += g.dir * 1.5;
-      if (g.x < g.range[0] || g.x > g.range[1]) g.dir *= -1;
-      if (this.player.x < g.x + g.w && this.player.x + this.player.w > g.x &&
-          this.player.y < g.y + g.h && this.player.y + this.player.h > g.y) {
+      if (this.candyCanes.every((candy) => candy.collected)) {
+        this.won = true;
         this.gameOver = true;
       }
-    });
+    }
 
-    if (this.candyCanes.every(c => c.collected)) {
-      this.won = true;
-      this.gameOver = true;
+    this.draw();
+  }
+
+  drawImage(image, x, y, width, height, fallbackColor) {
+    if (image?.complete && image.naturalWidth > 0) {
+      this.ctx.drawImage(image, x, y, width, height);
+    } else {
+      this.ctx.fillStyle = fallbackColor;
+      this.ctx.fillRect(x, y, width, height);
     }
   }
 
   draw() {
     const ctx = this.ctx;
     ctx.clearRect(0, 0, this.width, this.height);
-    ctx.fillStyle = '#bfdbfe';
-    ctx.fillRect(0, 0, this.width, this.height);
-
-    ctx.fillStyle = '#92400e';
-    this.platforms.forEach(p => ctx.fillRect(p.x, p.y, p.w, p.h));
-
-    ctx.fillStyle = '#ef4444';
-    this.candyCanes.forEach(c => {
-      if (!c.collected) {
-        ctx.beginPath();
-        ctx.arc(c.x, c.y, 10, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    });
-
-    ctx.fillStyle = '#15803d';
-    this.grinches.forEach(g => ctx.fillRect(g.x, g.y, g.w, g.h));
-
-    ctx.fillStyle = '#2563eb';
-    ctx.fillRect(this.player.x, this.player.y, this.player.w, this.player.h);
-
-    ctx.fillStyle = '#1e293b';
-    ctx.font = 'bold 20px Arial';
-    ctx.textAlign = 'left';
-    ctx.fillText(`Candy Canes: ${this.score / 10} / ${this.candyCanes.length}`, 10, 30);
-
-    if (this.gameOver) {
-      ctx.fillStyle = 'rgba(0,0,0,0.6)';
+    if (this.backgroundImage.complete && this.backgroundImage.naturalWidth > 0) {
+      ctx.drawImage(this.backgroundImage, 0, 0, this.width, this.height);
+    } else {
+      ctx.fillStyle = "#bfdbfe";
       ctx.fillRect(0, 0, this.width, this.height);
-      ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 28px Arial';
-      ctx.textAlign = 'center';
-      ctx.fillText(this.won ? 'You collected all the candy canes!' : 'Caught by the Grinch!', this.width / 2, this.height / 2);
-      ctx.font = '18px Arial';
-      ctx.fillText('Refresh to play again', this.width / 2, this.height / 2 + 30);
+    }
+
+    ctx.fillStyle = "#92400e";
+    this.platforms.forEach((platform) => ctx.fillRect(platform.x, platform.y, platform.w, platform.h));
+    this.candyCanes.forEach((candy) => {
+      if (!candy.collected) this.drawImage(this.candyImage, candy.x - 12 * this.scaleX, candy.y - 12 * this.scaleY, 24 * this.scaleX, 24 * this.scaleY, "#ef4444");
+    });
+    this.grinches.forEach((grinch) => this.drawImage(this.grinchImage, grinch.x, grinch.y, grinch.w, grinch.h, "#15803d"));
+    this.drawImage(this.playerImage, this.player.x, this.player.y, this.player.w, this.player.h, "#2563eb");
+
+    ctx.fillStyle = "#1e293b";
+    ctx.font = "bold 20px Arial";
+    ctx.textAlign = "left";
+    ctx.fillText(`Candy canes: ${this.score} / ${this.candyCanes.length}  |  WASD/Arrows + Space to jump`, 10, 28);
+    if (this.gameOver) {
+      ctx.fillStyle = "rgba(0,0,0,0.65)";
+      ctx.fillRect(0, 0, this.width, this.height);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 26px Arial";
+      ctx.textAlign = "center";
+      ctx.fillText(this.won ? "You collected every candy cane!" : "Caught by the Grinch!", this.width / 2, this.height / 2);
+      ctx.font = "18px Arial";
+      ctx.fillText("Press Enter to play again", this.width / 2, this.height / 2 + 32);
     }
   }
 
-  cleanup() {
-    this.isRunning = false;
-    window.removeEventListener('keydown', this.handleKeyDown);
-    window.removeEventListener('keyup', this.handleKeyUp);
-  }
-
   destroy() {
-    this.cleanup();
+    window.removeEventListener("keydown", this.handleKeyDown);
+    window.removeEventListener("keyup", this.handleKeyUp);
   }
 }
 
+export const gameLevelClasses = [GameLevelPlatform];
 export default GameLevelPlatform;
